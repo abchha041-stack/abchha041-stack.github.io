@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="আবছা (Abshha): গল্পের ভুবনে, একটু আবছা আলোয়...">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>আবছা Abshha</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky header, one selected story up front, cover grids below, a narrow reading column */
+:root{--bg:#fbf7f3;--surface:#fffdfb;--fg:#2a191e;--muted:#74606a;--line:#ecdcdf;--blush:#f7e3e6;--accent:#7a1c34;--maroon:#6b1530;--on-maroon:#fdf0f1;--display:'Tiro Bangla','Noto Serif Bengali',serif;--body:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160d10;--surface:#211418;--fg:#f2e7e8;--muted:#bda6ad;--line:#3c272e;--blush:#2e1a21;--accent:#eea0b2;--maroon:#7a2039;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#160d10;--surface:#211418;--fg:#f2e7e8;--muted:#bda6ad;--line:#3c272e;--blush:#2e1a21;--accent:#eea0b2;--maroon:#7a2039;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 var(--body)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-block:.6rem}
+.logo{display:flex;align-items:center;gap:.55rem;margin-right:auto}
+.logo svg{width:38px;height:38px}
+.logo b{font:400 1.8rem/1.3 var(--display);color:var(--accent)}
+.logo small{display:block;font-size:.65rem;letter-spacing:.22em;color:var(--muted);line-height:1}
+nav{display:flex;gap:1rem;font-size:.95rem;font-weight:500}
+nav a:hover,.title a:hover{color:var(--accent)}
+.search{flex:1 1 14rem;max-width:20rem}
+input{width:100%;font:1rem var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem}
+button,.btn{font:500 .95rem/1.6 var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.35rem .95rem;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{border-color:var(--accent)}
+[aria-pressed="true"],[aria-current="page"].btn,.btn.main{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 3px}
+.cats a{white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;background:var(--blush);border-radius:18px;overflow:hidden;margin-top:.5rem}
+.hero>*{min-width:0}
+.hero img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.hero>div{padding:2rem;align-self:center}
+.slogan{font:italic 1.15rem/1.7 var(--display);color:var(--accent);margin:1.4rem 0 .8rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.5;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+h2{font-size:1.65rem;margin:2.8rem 0 1rem}
+h3{font-size:1.3rem}
+.meta{color:var(--muted);font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cover{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.card .in{padding:.9rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card p{margin:0;font-size:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.6rem}
+.acts button{font-size:.85rem;padding:.2rem .75rem}
+.popular{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:0 2rem}
+.popular li{display:flex;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);min-width:0}
+.popular .n{font:400 2rem var(--display);color:var(--accent);width:1.6rem;flex:none}
+.popular img{width:96px;height:auto;border-radius:8px;flex:none}
+.popular div{min-width:0}
+.read{max-width:42rem;margin:0 auto;padding-top:1.2rem}
+.read .cover{aspect-ratio:16/9;border-radius:16px;margin:1.2rem 0}
+.text{font:400 var(--size,1.3rem)/2.1 var(--display);overflow-wrap:anywhere}
+.text p{margin:0 0 1.4em;white-space:pre-line}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:2rem}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;background:var(--surface)}
+.pn a:hover{border-color:var(--accent)}
+.sharebox{background:var(--blush);border-radius:12px;padding:1rem;display:grid;gap:.6rem}
+.empty{background:var(--blush);border-radius:14px;padding:2rem;text-align:center}
+.about{background:var(--blush);border-radius:14px;padding:1.5rem;margin-top:3rem}
+.about h2{margin:0 0 .4rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-block:1.5rem;color:var(--muted);font-size:.9rem}
+#status{min-height:1.5em;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--maroon);color:var(--on-maroon);border-radius:99px;padding:.35rem 1.1rem;font-size:.9rem;width:max-content;max-width:90%;z-index:20}
+#status:empty{visibility:hidden}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero>div{padding:1.2rem}.search{max-width:none;order:3;flex-basis:100%}nav{order:4;width:100%;justify-content:space-between}header{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home" aria-label="আবছা, হোমপেজ"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6b1530"/><circle cx="23" cy="16" r="9" fill="#f7d9de"/><circle cx="28" cy="13" r="8" fill="#6b1530"/><path d="M8 27h22M12 32h18" stroke="#f7d9de" stroke-width="2" stroke-linecap="round" opacity=".65"/></svg><span><b>আবছা</b><small>ABSHHA</small></span></a>
+<form class="search" id="sform" role="search"><input id="q" type="search" placeholder="গল্প, লেখক বা বিভাগ খুঁজুন" aria-label="গল্প খুঁজুন" autocomplete="off"></form>
+<button id="theme" type="button"></button>
+<nav aria-label="প্রধান মেনু"><a href="#home">হোম</a><a href="#recent">সাম্প্রতিক</a><a href="#popular">জনপ্রিয়</a><a href="#saved">বুকমার্ক</a><a href="#about">আমাদের কথা</a></nav>
+</div></header>
+<main class="wrap">
+<div class="cats" id="cats"></div>
+<div id="view"></div>
+</main>
+<footer><div class="wrap">© ২০২৬ আবছা · Abshha। গল্পের ভুবনে, একটু আবছা আলোয়...</div></footer>
+<div id="status" role="status"></div>
+<script>
+/* ========= গল্পের তথ্য: নতুন গল্প যোগ করতে এই তালিকায় আরেকটি অংশ বসান =========
+   cover: নিজের ছবি দিতে চাইলে cover:'images/photo.jpg' লিখুন
+   rank: জনপ্রিয় তালিকার ক্রম (ছোট সংখ্যা আগে)   featured: নির্বাচিত গল্প */
+const AUTHOR='আবছা সম্পাদনা';
+const posts=[
+{id:'shesh-bikel',cat:'choto',title:"শেষ বিকেলের চিঠি — বাবার রেখে যাওয়া শেষ কথাগুলো!",date:'2026-12-03',cover:'shesh-bikel.jpg',featured:true,summary:"পাঁচ বছর আগে বাবাকে হারিয়েছে রাফি। পুরোনো বাড়িতে ফিরে হঠাৎ খুঁজে পেল বাবার লেখা একটি চিঠি। সেই চিঠির কয়েকটি লাইন বদলে দিল তার জীবনের সব অনুভূতি।",text:["বাবার মৃত্যুর পর প্রায় পাঁচ বছর কেটে গেছে। রাফি আর কখনো গ্রামের সেই পুরোনো বাড়িতে ফিরে যায়নি।", "কিন্তু আজ হঠাৎ করেই তাকে ফিরতে হলো।", "বাড়ির দরজা খুলতেই বুকের ভেতর কেমন যেন একটা অনুভূতি হলো। চারদিকে ধুলোর আস্তরণ, দেয়ালে পুরোনো ছবি আর জানালার পাশে বাবার সেই চেনা চেয়ার।", "রাফি ধীরে ধীরে বাবার ঘরে ঢুকল।", "আলমারিটা পরিষ্কার করতে গিয়ে নিচের তাকে একটি ছোট টিনের বাক্স দেখতে পেল। বাক্সটি খুলতেই বেরিয়ে এল কয়েকটি পুরোনো ছবি আর একটি হলুদ হয়ে যাওয়া চিঠি।", "চিঠির ওপরে লেখা—", "\"আমার ছেলে রাফির জন্য।\"", "রাফির হাত কেঁপে উঠল।", "সে চিঠিটি খুলে পড়তে শুরু করল।", "\"বাবা রাফি,", "জানি, তুই আমার ওপর অনেক অভিমান করে আছিস। হয়তো ভাবিস, আমি তোকে কখনো বুঝতে চাইনি। কিন্তু বিশ্বাস কর, তোকে ভালো রাখার জন্যই অনেক সময় নিজের মনের কথাগুলো বলতে পারিনি।", "তুই যখন শহরে চলে গেলি, সেদিন দরজার পাশে দাঁড়িয়ে অনেকক্ষণ কেঁদেছিলাম। তোকে ডাকতে ইচ্ছে করেছিল, কিন্তু ডাকিনি। কারণ জানতাম, তোর স্বপ্নগুলো এই ছোট্ট গ্রামের চেয়েও অনেক বড়।", "একটা কথা মনে রাখিস, বাবা—জীবনে যত বড়ই হোস, বাড়ি ফেরার পথটা কখনো ভুলে যাস না।\"", "চিঠির শেষ লাইনটি পড়ে রাফির চোখ দিয়ে পানি গড়িয়ে পড়ল।", "সে জানালার পাশে গিয়ে বাবার সেই চেয়ারে বসে পড়ল।", "বাইরে তখন শেষ বিকেলের আলো।", "অনেক বছর পর রাফি প্রথমবারের মতো মনে মনে বলল—", "\"বাবা, আমি বাড়ি ফিরে এসেছি।\"", "কিন্তু যে মানুষটির জন্য এতদিন পর ফেরা, তিনি আর অপেক্ষা করছেন না।", "কিছু চিঠি দেরিতে হাতে পৌঁছায়, আর কিছু ভালোবাসা বুঝতে আমাদের পুরো জীবন লেগে যায়।"]},
+{id:'kuasha',cat:'jibon',title:'কুয়াশার সকাল',date:'2026-12-01',art:'fog',rank:3,featured:true,text:['শীতের সকালে জানালা খুললে রাস্তার ওপারটা আর দেখা যায় না। শুধু চায়ের দোকানের আলোটুকু বোঝা যায়।','সব কিছু স্পষ্ট দেখতে হবে, এমন তো নয়। কিছু সকাল আবছা থাকলেই ভালো লাগে।']},
+{id:'chithi',cat:'smriti',title:'পুরনো চিঠির বাক্স',date:'2026-11-24',art:'letter',rank:4,featured:true,text:['আলমারির নিচের তাকে একটা টিনের বাক্স। ভেতরে হলদে হয়ে যাওয়া কয়েকটা চিঠি।','কালি ফিকে হয়ে এসেছে, কিন্তু সম্বোধনটা এখনও পড়া যায়।']},
+{id:'bus',cat:'choto',title:'শেষ বাসের যাত্রী',date:'2026-11-18',art:'bus',rank:1,featured:true,text:['রাত সাড়ে এগারোটার বাসে সেদিন যাত্রী ছিল মাত্র দুজন। কন্ডাক্টর ঝিমোচ্ছিল।','পেছনের সিটের মানুষটি হঠাৎ জিজ্ঞেস করলেন, "আপনিও কি বাড়ি ফিরতে দেরি করেন ইচ্ছে করে?"']},
+{id:'chabi',cat:'rohosso',title:'তৃতীয় চাবি',date:'2026-12-02',art:'key',rank:2,featured:true,text:['দাদুর ঘরের তালার চাবি ছিল দুটো। একটা মায়ের কাছে, আরেকটা আমার কাছে।','অথচ সকালে দেখি দরজা খোলা, আর তালায় ঝুলছে তৃতীয় একটা চাবি। চকচকে, একেবারে নতুন।','টেবিলের ওপর কিছুই হারায়নি। শুধু দাদুর পুরনো ডায়েরিটার পাশে কেউ রেখে গেছে এক কাপ চা। চা তখনও গরম।']},
+{id:'chhata',cat:'bhalobasha',title:'একটা ছাতার গল্প',date:'2026-11-29',art:'rain',rank:5,text:['বৃষ্টির দিনে লাইব্রেরির বারান্দায় মেয়েটি দাঁড়িয়ে ছিল। আমার হাতে একটাই ছাতা।','ছাতাটা তাকে দিয়ে আমি ভিজতে ভিজতে বাড়ি ফিরলাম। নাম জিজ্ঞেস করতে ভুলে গেলাম।','সাত দিন পর ছাতাটা ফেরত এল। হাতলে সুতো দিয়ে বাঁধা ছোট্ট একটা কাগজ, তাতে লেখা, "আজও বৃষ্টি হবে।"']},
+{id:'janala',cat:'bhoutik',title:'দোতলার জানালা',date:'2026-11-26',art:'house',rank:6,text:['পাশের বাড়িটা তিন বছর ধরে খালি। গেটের তালায় মরচে।','তবু প্রতি রাতে দোতলার জানালায় একটা হারিকেন জ্বলে ওঠে।','কাল রাতে আমি অনেকক্ষণ তাকিয়ে ছিলাম। আলোটা হঠাৎ নিভে গেল। তারপর জ্বলল আমার ঘরের জানালার ঠিক বাইরে।']},
+{id:'chand',cat:'kobita',title:'আধখানা চাঁদ',date:'2026-11-21',art:'moon',rank:7,text:['আধখানা চাঁদ ঝুলে আছে\nনারকেল পাতার ফাঁকে,\nআধখানা কথা রয়ে গেল\nবলব বলে যাকে।','নদীর জলে আলো কাঁপে,\nনৌকা ফেরে ঘাটে,\nআবছা একটা মুখের ছায়া\nসঙ্গে সঙ্গে হাঁটে।']},
+{id:'harmonium',cat:'smriti',title:'মায়ের হারমোনিয়াম',date:'2026-11-14',art:'lamp',rank:8,text:['হারমোনিয়ামটার একটা রিড বাজে না। মা বলতেন, ওটা বাদ দিয়েই গান গাওয়া যায়।','অনেক বছর পর ঢাকনা খুলতেই পুরনো কাঠের গন্ধ পেলাম। বেলো টানতে ঘরটা আবার সন্ধ্যা হয়ে গেল।']}
+];
+const CATS={choto:'ছোটগল্প',rohosso:'রহস্য',bhalobasha:'ভালোবাসা',bhoutik:'ভৌতিক',smriti:'স্মৃতি',kobita:'কবিতা',jibon:'জীবন ও ভাবনা'};
+
+/* কভার ছবি: ভেক্টর অলংকরণ, তাই যেকোনো পর্দায় ঝকঝকে */
+function art(k){
+const sky={fog:['#c9aeb4','#f4e4e2'],letter:['#8a3a4c','#e9bfb4'],bus:['#2b1230','#8c2f4a'],key:['#1f1a2e','#6b1530'],rain:['#4a3550','#b9808e'],house:['#0f0b16','#43203a'],moon:['#2a1740','#a8546a'],lamp:['#4a1020','#c9705c']}[k];
+const sh={
+fog:'<circle cx="430" cy="130" r="55" fill="#fff4ee"/><path d="M0 300q150-60 300-10t300-20v130H0z" fill="#a7858f"/><g fill="#fff" opacity=".45"><rect y="215" width="600" height="22"/><rect x="60" y="262" width="540" height="30"/><rect y="320" width="480" height="26"/></g><rect x="110" y="250" width="70" height="50" fill="#f2b96b"/>',
+letter:'<g transform="rotate(-7 300 220)"><rect x="150" y="125" width="300" height="190" rx="6" fill="#f6e6cf"/><path d="M150 128l150 110 150-110" fill="none" stroke="#b8946f" stroke-width="4"/><circle cx="300" cy="238" r="24" fill="#7a1c34"/></g>',
+bus:'<circle cx="480" cy="80" r="34" fill="#f7d9de"/><rect y="320" width="600" height="80" fill="#160a18"/><rect x="110" y="150" width="380" height="165" rx="26" fill="#6b1530"/><g fill="#ffd89a"><rect x="135" y="175" width="70" height="60" rx="6"/><rect x="220" y="175" width="70" height="60" rx="6"/><rect x="305" y="175" width="70" height="60" rx="6"/><rect x="390" y="175" width="75" height="60" rx="6"/></g><g fill="#0c060e"><circle cx="190" cy="318" r="30"/><circle cx="410" cy="318" r="30"/></g>',
+key:'<circle cx="300" cy="200" r="150" fill="#f2b96b" opacity=".12"/><g fill="none" stroke="#f0c27f" stroke-width="20" stroke-linecap="round"><circle cx="210" cy="200" r="55"/><path d="M265 200h180M390 200v50M440 200v38"/></g>',
+rain:'<path d="M170 205a130 120 0 01260 0q-32-25-65 0-32-25-65 0-32-25-65 0-32-25-65 0z" fill="#7a1c34"/><path d="M300 200v120q0 26-28 22" fill="none" stroke="#2a191e" stroke-width="9" stroke-linecap="round"/><path d="M60 40l-20 50M140 90l-20 50M220 20l-20 50M390 30l-20 50M480 100l-20 50M550 40l-20 50M100 230l-20 50M510 250l-20 50M420 300l-20 50" stroke="#f7e3e6" stroke-width="4" opacity=".6"/>',
+house:'<circle cx="110" cy="90" r="40" fill="#d9cfe0" opacity=".8"/><path d="M180 400V180l140-90 140 90v220z" fill="#08050c"/><rect x="290" y="190" width="60" height="75" fill="#ffc866"/><path d="M320 190v75M290 227h60" stroke="#08050c" stroke-width="5"/><g fill="#1b1020"><rect x="220" y="305" width="55" height="65"/><rect x="365" y="305" width="55" height="65"/></g>',
+moon:'<path d="M390 60a75 75 0 010 150z" fill="#fbe9d8"/><path d="M0 290h600v110H0z" fill="#241236"/><path d="M360 310h80M375 335h55M345 362h100" stroke="#fbe9d8" stroke-width="5" opacity=".6"/><path d="M130 300q-5-110 20-190M150 110q-70-30-110 20M150 110q60-45 110 0M150 110q-30-65-90-60M150 110q35-60 85-55" fill="none" stroke="#12081c" stroke-width="12" stroke-linecap="round"/>',
+lamp:'<circle cx="300" cy="170" r="130" fill="#ffd89a" opacity=".22"/><rect x="130" y="260" width="340" height="90" rx="8" fill="#3a1b14"/><path d="M150 275h300v35H150z" fill="#f6e6cf"/><path d="M180 275v35M215 275v35M250 275v35M285 275v35M320 275v35M355 275v35M390 275v35M420 275v35" stroke="#3a1b14" stroke-width="4"/><path d="M300 120q35 50 0 75-35-25 0-75z" fill="#ffe2a8"/><rect x="280" y="198" width="40" height="62" fill="#7a1c34"/>'}[k];
+return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 600 400"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="600" height="400" fill="url(#s)"/>${sh}</svg>`);
+}
+
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('abshha-'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('abshha-'+k,JSON.stringify(v))}catch(e){}};
+let likes=load('likes',[]),marks=load('marks',[]),size=load('size',1.3),lastHash=null;
+const bn=n=>n.toLocaleString('bn-BD');
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
+const img=(p,lazy=true)=>`<img class="cover" src="${p.cover||art(p.art)}" alt="${p.title} গল্পের কভার" width="600" height="400"${lazy?' loading="lazy"':''}>`;
+const mins=p=>bn(Math.max(1,Math.ceil(p.text.join(' ').split(/\s+/).length/150)));
+const meta=p=>`<div class="meta">${CATS[p.cat]} · ${p.author||AUTHOR} · ${day(p.date)} · ${mins(p)} মিনিট</div>`;
+const acts=p=>`<div class="acts"><button type="button" data-like="${p.id}" aria-pressed="${likes.includes(p.id)}">${likes.includes(p.id)?'♥ পছন্দ হয়েছে':'♡ পছন্দ'}</button><button type="button" data-mark="${p.id}" aria-pressed="${marks.includes(p.id)}">${marks.includes(p.id)?'★ সংরক্ষিত':'☆ বুকমার্ক'}</button><button type="button" data-share="${p.id}">শেয়ার</button></div>`;
+const card=p=>`<article class="card"><a href="#${p.id}" tabindex="-1" aria-hidden="true">${img(p)}</a><div class="in">${meta(p)}<h3 class="title"><a href="#${p.id}">${p.title}</a></h3><p>${p.summary||p.text[0].split('\n').join(' ')}</p>${acts(p)}</div></article>`;
+const grid=a=>`<div class="grid">${a.map(card).join('')}</div>`;
+const recent=()=>[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+const popular=()=>[...posts].sort((a,b)=>(a.rank??99)-(b.rank??99));
+const ranked=a=>`<ol class="popular">${a.map((p,i)=>`<li><span class="n">${bn(i+1)}</span><a href="#${p.id}" tabindex="-1" aria-hidden="true">${img(p)}</a><div><h3 class="title"><a href="#${p.id}">${p.title}</a></h3><div class="meta">${CATS[p.cat]} · ${p.author||AUTHOR}<br>${day(p.date)}</div></div></li>`).join('')}</ol>`;
+const none=m=>`<div class="empty">${m}<br><a class="btn main" href="#home">সব গল্প দেখুন</a></div>`;
+const about=`<section class="about"><h2>আমাদের কথা</h2><p>আবছা (Abshha) একটি বাংলা ব্লগ। এখানে থাকবে গল্প, স্মৃতি আর প্রতিদিনের ছোট ছোট ভাবনা।</p></section>`;
+
+function home(){
+if(!posts.length)return '<div class="empty">শিগগিরই গল্প আসছে।</div>'+about;
+const f=recent().find(p=>p.featured)||recent()[0];
+return `<p class="slogan">গল্পের ভুবনে, একটু আবছা আলোয়...</p>
+<section class="hero"><a href="#${f.id}">${img(f,false)}</a><div>${meta(f)}<h1 class="title"><a href="#${f.id}">${f.title}</a></h1><p>${f.summary||f.text[0]}</p><a class="btn main" href="#${f.id}">গল্পটি পড়ুন</a></div></section>
+<h2>নতুন প্রকাশিত গল্প</h2>${grid(recent().slice(0,6))}<p><a class="btn" href="#recent">সব সাম্প্রতিক গল্প</a></p>
+<h2>জনপ্রিয় গল্প</h2>${ranked(popular().slice(0,4))}<p><a class="btn" href="#popular">সব জনপ্রিয় গল্প</a></p>
+<h2>নির্বাচিত গল্প</h2>${grid(posts.filter(p=>p.featured&&p!==f))}${about}`;
+}
+function story(p){
+const a=recent().reverse(),i=a.indexOf(p),prev=a[i-1],next=a[i+1];
+return `<article class="read"><a class="btn" href="#home">← হোমে ফিরুন</a>${img(p,false)}${meta(p)}<h1>${p.title}</h1>
+<div class="tools"><button type="button" data-size="-1" aria-label="লেখা ছোট করুন">অ−</button><button type="button" data-size="1" aria-label="লেখা বড় করুন">অ+</button></div>
+<div class="text">${p.text.map(t=>`<p>${t}</p>`).join('')}</div>${acts(p)}<div id="sharebox"></div>
+<div class="pn">${prev?`<a href="#${prev.id}"><span class="meta">← আগের গল্প</span><br>${prev.title}</a>`:''}${next?`<a href="#${next.id}"><span class="meta">পরের গল্প →</span><br>${next.title}</a>`:''}</div></article>`;
+}
+function results(q){
+const t=q.normalize('NFC').toLowerCase();
+const a=posts.filter(p=>[p.title,p.summary,CATS[p.cat],p.author||AUTHOR,...p.text].join(' ').normalize('NFC').toLowerCase().includes(t));
+return `<h2>“<span id="term"></span>” খুঁজে ${bn(a.length)}টি গল্প</h2>${a.length?grid(a):none('কোনো গল্প মেলেনি। অন্য শব্দ দিয়ে খুঁজুন।')}`;
+}
+function render(){
+const h=location.hash.slice(1)||'home',q=$('q').value.trim(),p=posts.find(x=>x.id===h);
+let out;
+if(q)out=results(q);
+else if(p)out=story(p);
+else if(h==='recent')out='<h2>সাম্প্রতিক গল্প</h2>'+grid(recent());
+else if(h==='popular')out='<h2>জনপ্রিয় গল্প</h2>'+ranked(popular());
+else if(h==='saved'){const a=posts.filter(x=>marks.includes(x.id));out='<h2>আপনার বুকমার্ক</h2>'+(a.length?grid(a):none('এখনও কিছু সংরক্ষণ করেননি। গল্পের নিচে “বুকমার্ক” চাপলে এখানে থাকবে।'))}
+else if(h==='about')out=about;
+else if(CATS[h]){const a=recent().filter(x=>x.cat===h);out=`<h2>${CATS[h]}</h2>`+(a.length?grid(a):none('এই বিভাগে শিগগিরই গল্প আসছে।'))}
+else out=home();
+$('view').innerHTML=out;
+if(q)$('term').textContent=q;
+$('cats').innerHTML=[['home','সব'],...Object.entries(CATS)].map(([k,v])=>`<a class="btn" href="#${k}"${!q&&k===h?' aria-current="page"':''}>${v}</a>`).join('');
+document.title=p&&!q?p.title+' | আবছা':'আবছা Abshha';
+document.documentElement.style.setProperty('--size',size+'rem');
+}
+let timer;
+function say(m){$('status').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',2600)}
+const framed=window.top!==window;
+const link=p=>framed?'':location.href.split('#')[0]+'#'+p.id;
+async function copy(t){try{await navigator.clipboard.writeText(t);say('কপি হয়েছে')}catch(e){const b=$('sharetext');if(b){b.select();say('লেখাটি নির্বাচিত হয়েছে, এবার কপি করুন')}}}
+async function share(p){
+const url=link(p),text=`${p.title} | আবছা`;
+if(!framed&&navigator.share){try{await navigator.share({title:text,url});return}catch(e){if(e.name==='AbortError')return}}
+if(location.hash.slice(1)!==p.id||$('q').value){$('q').value='';history.replaceState(null,'','#'+p.id);render()}
+const full=url?text+'\n'+url:text+'\n\n'+p.text.join('\n\n'),u=encodeURIComponent(url);
+$('sharebox').innerHTML=`<div class="sharebox"><b>গল্পটি শেয়ার করুন</b><input id="sharetext" readonly aria-label="শেয়ার করার লেখা"><div class="acts"><button type="button" id="copybtn">${url?'লিংক কপি করুন':'গল্প কপি করুন'}</button>${url?`<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">ফেসবুক</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(full)}">হোয়াটসঅ্যাপ</a>`:''}</div></div>`;
+$('sharetext').value=url||text;$('copybtn').onclick=()=>copy(full);
+$('sharebox').scrollIntoView({block:'center'});
+}
+function toggle(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1);return i<0}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.like||d.mark){
+const id=d.like||d.mark,list=d.like?likes:marks,on=toggle(list,id);save(d.like?'likes':'marks',list);
+const y=scrollY,all=[...document.querySelectorAll('button')],n=all.indexOf(b);render();scrollTo(0,y);document.querySelectorAll('button')[n]?.focus({preventScroll:true});
+say(d.like?(on?'পছন্দের তালিকায় যোগ হলো':'পছন্দ সরানো হলো'):(on?'বুকমার্ক করা হলো':'বুকমার্ক সরানো হলো'));
+}else if(d.share)share(posts.find(p=>p.id===d.share));
+else if(d.size){size=Math.min(1.9,Math.max(1.05,+(size+d.size*.15).toFixed(2)));save('size',size);document.documentElement.style.setProperty('--size',size+'rem')}
+});
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const label=()=>$('theme').textContent=isDark()?'☀ লাইট':'☾ ডার্ক';
+const t=load('theme',null);if(t)root.dataset.theme=t;
+$('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';save('theme',root.dataset.theme);label()};
+new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['data-theme']});
+$('q').addEventListener('input',()=>{render()});
+$('sform').addEventListener('submit',e=>{e.preventDefault();render();$('q').blur();$('view').scrollIntoView()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&$('q').value){$('q').value='';if(a.getAttribute('href')===location.hash)render()}});
+addEventListener('hashchange',()=>{$('q').value='';render();scrollTo(0,0)});
+label();
+/* অ্যাডমিন থেকে প্রকাশিত গল্প stories.json থেকে আসে; না পেলে ওপরের তালিকা দেখায় */
+const clean=v=>String(v??'').replace(/</g,'‹').replace(/>/g,'›');
+const attr=v=>clean(v).replace(/"/g,'”');
+fetch('stories.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+posts.splice(0,posts.length,...list.filter(p=>/^[a-z0-9-]+$/.test(p.id)&&CATS[p.cat]).map(p=>({...p,title:attr(p.title),summary:attr(p.summary),author:attr(p.author),date:/^\d{4}-\d\d-\d\d$/.test(p.date)?p.date:'2026-01-01',art:p.art||'fog',cover:/^[\w.-]+$/.test(p.cover||'')?p.cover:'',rank:+p.rank||undefined,text:(p.text||[]).map(clean)})));
+}).catch(()=>{}).finally(render);
+</script>
+</body>
+</html>

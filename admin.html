@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>আবছা অ্যাডমিন</title>
+<style>
+:root{--bg:#fbf7f3;--card:#fffdfb;--fg:#2a191e;--line:#e8d5d9;--maroon:#6b1530;--blush:#f7e3e6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#160d10;--card:#211418;--fg:#f2e7e8;--line:#43292f;--maroon:#8a2742;--blush:#2e1a21;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 'Hind Siliguri','Noto Sans Bengali',sans-serif}
+main{max-width:44rem;margin:0 auto;padding:1rem 16px 5rem}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+form,li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+form{display:grid;gap:.8rem}
+label{display:grid;gap:.25rem;font-weight:600;min-width:0}
+label.row{display:flex;gap:.5rem;align-items:center}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+textarea{resize:vertical}
+button{font:600 1rem inherit;background:var(--maroon);color:#fff;border:0;border-radius:99px;padding:.55rem 1.3rem;cursor:pointer}
+button.alt{background:var(--blush);color:var(--fg)}
+button:disabled{opacity:.5}
+ul{list-style:none;padding:0;display:grid;gap:.6rem}
+li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+li span{flex:1 1 14rem;min-width:0}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;background:var(--maroon);color:#fff;border-radius:10px;padding:.7rem 1rem;text-align:center}
+#msg:empty{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>আবছা অ্যাডমিন</h1>
+<form id="login">
+<label>GitHub ইউজারনেম<input id="owner" required autocomplete="username"></label>
+<label>Repository নাম<input id="repo" required></label>
+<label>GitHub টোকেন<input id="token" type="password" required autocomplete="off"></label>
+<label class="row"><input id="keep" type="checkbox"> এই ডিভাইসে মনে রাখো (শুধু নিজের ফোন বা কম্পিউটারে)</label>
+<button>ঢুকুন</button>
+</form>
+<div id="panel" hidden>
+<button type="button" class="alt" id="logout">বের হয়ে যান</button>
+<h2 id="heading">নতুন গল্প</h2>
+<form id="story">
+<label>শিরোনাম<input id="title" required></label>
+<label>ছোট বিবরণ<textarea id="summary" rows="3"></textarea></label>
+<label>বিভাগ<select id="cat"></select></label>
+<label>লেখকের নাম<input id="author" placeholder="আবছা সম্পাদনা"></label>
+<label>প্রকাশের তারিখ<input id="date" type="date" required></label>
+<label>সম্পূর্ণ গল্প (অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন দিন)<textarea id="text" rows="14" required></textarea></label>
+<label>কভার ছবি<input id="photo" type="file" accept="image/*"></label>
+<label class="row"><input id="featured" type="checkbox"> নির্বাচিত গল্প</label>
+<label>জনপ্রিয় তালিকার ক্রম (ঐচ্ছিক, ১ মানে সবার ওপরে)<input id="rank" type="number" min="1"></label>
+<div><button id="send">প্রকাশ করুন</button> <button type="button" class="alt" id="wipe">ফর্ম খালি করুন</button></div>
+</form>
+<h2>সব গল্প</h2>
+<ul id="list"></ul>
+</div>
+</main>
+<div id="msg" role="status"></div>
+<script>
+const CATS={choto:'ছোটগল্প',rohosso:'রহস্য',bhalobasha:'ভালোবাসা',bhoutik:'ভৌতিক',smriti:'স্মৃতি',kobita:'কবিতা',jibon:'জীবন ও ভাবনা'};
+const $=i=>document.getElementById(i);
+let cfg,stories=[],editing=null,busy=false;
+const say=m=>$('msg').textContent=m;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||sessionStorage.getItem(k))}catch(e){return null}};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+for(const [k,v] of Object.entries(CATS))$('cat').add(new Option(v,k));
+async function api(path,opt={}){
+const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+if(!r.ok){const why={401:'টোকেন ভুল বা মেয়াদ শেষ।',403:'অনুমতি নেই। টোকেনে Contents: Read and write দিন।',404:'পাওয়া যায়নি। ইউজারনেম, repository, টোকেনের অনুমতি আর stories.json ফাইল আছে কি না দেখুন।',409:'ফাইলটি এইমাত্র বদলেছে। আবার চেষ্টা করুন।'}[r.status];throw new Error(why||'GitHub ত্রুটি '+r.status)}
+return r.json();
+}
+const enc=s=>{const b=new TextEncoder().encode(s);let t='';for(const c of b)t+=String.fromCharCode(c);return btoa(t)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function read(){const f=await api('/contents/stories.json');const blob=await api('/git/blobs/'+f.sha);return{sha:f.sha,list:JSON.parse(dec(blob.content))}}
+const put=(name,content,message,sha)=>api('/contents/'+name,{method:'PUT',body:JSON.stringify({message,content,sha})});
+async function change(fn,message){const {sha,list}=await read();const next=fn(list);await put('stories.json',enc(JSON.stringify(next,null,1)),message,sha);stories=next;draw()}
+function draw(){
+$('list').replaceChildren(...stories.map(s=>{
+const li=document.createElement('li'),n=document.createElement('span');n.textContent=`${s.title} (${CATS[s.cat]||s.cat}, ${s.date})`;
+const e=document.createElement('button');e.type='button';e.className='alt';e.textContent='সম্পাদনা';e.onclick=()=>edit(s);
+const d=document.createElement('button');d.type='button';d.textContent='মুছুন';let sure=false;
+d.onclick=()=>{if(!sure){sure=true;d.textContent='নিশ্চিত? আবার চাপুন';setTimeout(()=>{sure=false;d.textContent='মুছুন'},4000);return}run(async()=>{await change(l=>l.filter(x=>x.id!==s.id),'গল্প মোছা হলো');if(editing===s.id)clear();say('মোছা হয়েছে। সাইটে দেখা যেতে কয়েক মিনিট লাগতে পারে।')})};
+li.append(n,e,d);return li}));
+}
+function edit(s){editing=s.id;$('heading').textContent='গল্প সম্পাদনা';$('send').textContent='পরিবর্তন প্রকাশ করুন';
+for(const k of ['title','summary','cat','author','date','rank'])$(k).value=s[k]??'';
+$('text').value=s.text.join('\n\n');$('featured').checked=!!s.featured;$('photo').value='';$('heading').scrollIntoView()}
+function clear(){editing=null;$('story').reset();$('date').value=today();$('heading').textContent='নতুন গল্প';$('send').textContent='প্রকাশ করুন'}
+async function shrink(file){const im=await createImageBitmap(file),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}
+async function run(job){if(busy)return;busy=true;$('send').disabled=true;say('অপেক্ষা করুন...');try{await job()}catch(e){say(e.message)}busy=false;$('send').disabled=false}
+$('story').onsubmit=e=>{e.preventDefault();run(async()=>{
+const id=editing||'g-'+Date.now().toString(36),file=$('photo').files[0];let cover;
+const text=$('text').value.replace(/\r/g,'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean);
+if(!$('title').value.trim()||!text.length)throw new Error('শিরোনাম আর গল্প দুটোই লিখুন।');
+if(file){cover=`cover-${id}-${Date.now().toString(36)}.jpg`;await put(cover,await shrink(file),'কভার ছবি')}
+await change(list=>{
+const old=list.find(x=>x.id===id);
+const s={...old,id,title:$('title').value.trim(),summary:$('summary').value.trim(),cat:$('cat').value,author:$('author').value.trim(),date:$('date').value,text,featured:$('featured').checked,rank:$('rank').value?+$('rank').value:undefined};
+if(cover)s.cover=cover;if(!s.cover&&!s.art)s.art='fog';
+return old?list.map(x=>x.id===id?s:x):[s,...list]},'গল্প প্রকাশ');
+clear();say('প্রকাশ হয়েছে। সাইটে দেখা যেতে কয়েক মিনিট লাগতে পারে।')})};
+$('wipe').onclick=()=>{clear();say('')};
+async function enter(){const r=await read();stories=r.list;draw();$('login').hidden=true;$('panel').hidden=false;clear();say('')}
+$('login').onsubmit=e=>{e.preventDefault();cfg={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};run(async()=>{await enter();try{($('keep').checked?localStorage:sessionStorage).setItem('abshha-admin',JSON.stringify(cfg))}catch(e){}$('token').value=''})};
+$('logout').onclick=()=>{try{localStorage.removeItem('abshha-admin');sessionStorage.removeItem('abshha-admin')}catch(e){}location.reload()};
+if(location.hostname.endsWith('.github.io')){$('owner').value=location.hostname.split('.')[0];const p=location.pathname.split('/').filter(Boolean)[0];$('repo').value=p&&!p.includes('.html')?p:location.hostname}
+cfg=get('abshha-admin');if(cfg)run(enter);
+</script>
+</body>
+</html>
